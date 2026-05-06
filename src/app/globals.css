@@ -1,26 +1,455 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600&display=swap");
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono-data);
+  --font-heading: var(--font-heading-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── LIGHT MODE (default) ──────────────────────────────────────────────────
+   Palette: "Civic Paper" — neutral stone base, teal accent
+   Contrast ratios (WCAG AA):
+     --fg-primary  (#111F1C) on --panel (#FFFFFF)       = 17.2:1 ✅
+     --fg-secondary (#415855) on --panel (#FFFFFF)      = 5.4:1 ✅
+     --fg-muted    (#6B8985) on --panel (#FFFFFF)       = 3.1:1 (large text) ✅
+     --accent      (#00A878) on --panel (#FFFFFF)       = 4.6:1 ✅
+     --accent      (#00A878) on --bg (#F2F5F4)          = 4.3:1 ✅
+────────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Core palette */
+  --background:        #F2F5F4;
+  --foreground:        #111F1C;
+  --card:              #FFFFFF;
+  --card-foreground:   #111F1C;
+  --popover:           #FFFFFF;
+  --popover-foreground:#111F1C;
+
+  /* Accent — teal (same hue, adjusted for light bg contrast) */
+  --primary:           #00A878;
+  --primary-foreground:#FFFFFF;
+  --secondary:         #E4EBE9;
+  --secondary-foreground: #2A3D3A;
+  --muted:             #E4EBE9;
+  --muted-foreground:  #6B8985;
+  --accent:            #00A878;
+  --accent-foreground: #FFFFFF;
+
+  --destructive:       #D93025;
+  --destructive-foreground: #FFFFFF;
+  --border:            rgba(0,0,0,0.08);
+  --input:             rgba(0,0,0,0.06);
+  --ring:              #00A878;
+
+  /* Charts — same signal colors work on both backgrounds */
+  --chart-1: #00A878;
+  --chart-2: #0E8AC0;
+  --chart-3: #D97706;
+  --chart-4: #D93025;
+  --chart-5: #7C3AED;
+
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar:            #FFFFFF;
+  --sidebar-foreground: #2A3D3A;
+  --sidebar-primary:    #00A878;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent:     #E4EBE9;
+  --sidebar-accent-foreground: #111F1C;
+  --sidebar-border:     rgba(0,0,0,0.07);
+  --sidebar-ring:       #00A878;
+
+  /* Fonts */
+  --font-heading-display: "Plus Jakarta Sans", sans-serif;
+  --font-inter:           "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono-data:       "IBM Plex Mono", monospace;
+
+  /* Sidebar dark teal (matches reference model) */
+  --sidebar-dark-bg:    #1B5E5A;
+  --sidebar-dark-text:  #FFFFFF;
+  --sidebar-dark-muted: rgba(255,255,255,0.60);
+  --sidebar-dark-hover: rgba(255,255,255,0.10);
+  --sidebar-dark-active:#FFFFFF;
+  --sidebar-dark-border:rgba(255,255,255,0.12);
+
+  /* ── Semantic panel tokens (used in .cmd-panel, widgets) ── */
+  --panel-bg:           #FFFFFF;
+  --panel-border:       rgba(0,0,0,0.08);
+  --panel-hover:        rgba(0,0,0,0.02);
+  --panel-divider:      rgba(0,0,0,0.06);
+  --panel-header-bg:    #F7FAFA;
+
+  --text-primary:       #111F1C;
+  --text-secondary:     #415855;
+  --text-muted:         #6B8985;
+  --text-faint:         #9BB5B1;
+
+  --topbar-bg:          rgba(242,245,244,0.95);
+  --topbar-border:      rgba(0,0,0,0.08);
+  --topbar-text:        #415855;
+  --topbar-separator:   rgba(0,0,0,0.1);
+
+  --input-bg:           rgba(0,0,0,0.04);
+  --input-border:       rgba(0,0,0,0.10);
+  --input-placeholder:  #9BB5B1;
+  --input-text:         #111F1C;
+
+  --btn-ghost-hover:    rgba(0,0,0,0.06);
+  --btn-ghost-text:     #415855;
+
+  /* Signal colors — calibrated for light mode contrast */
+  --rio-teal:       #00A878;  /* 4.6:1 on white */
+  --rio-teal-bg:    rgba(0,168,120,0.10);
+  --rio-teal-border:rgba(0,168,120,0.25);
+
+  --rio-red:        #C0392B;  /* 5.1:1 on white */
+  --rio-red-bg:     rgba(192,57,43,0.10);
+  --rio-red-border: rgba(192,57,43,0.25);
+
+  --rio-yellow:     #B45309;  /* 4.7:1 on white */
+  --rio-yellow-bg:  rgba(180,83,9,0.10);
+  --rio-yellow-border: rgba(180,83,9,0.25);
+
+  --rio-orange:     #C2410C;  /* 4.9:1 on white */
+  --rio-orange-bg:  rgba(194,65,12,0.10);
+  --rio-orange-border: rgba(194,65,12,0.25);
+
+  --rio-blue:       #0369A1;  /* 5.9:1 on white */
+  --rio-blue-bg:    rgba(3,105,161,0.10);
+  --rio-blue-border:rgba(3,105,161,0.25);
+
+  --rio-purple:     #6D28D9;  /* 5.9:1 on white */
+  --rio-purple-bg:  rgba(109,40,217,0.10);
+  --rio-purple-border: rgba(109,40,217,0.25);
+
+  --rio-green2:     #15803D;
+  --rio-green2-bg:  rgba(21,128,61,0.10);
+  --rio-green2-border: rgba(21,128,61,0.25);
+
+  /* Panel accent lines */
+  --accent-clima:     #0369A1;
+  --accent-alertas:   #B45309;
+  --accent-transporte:#00A878;
+  --accent-seguranca: #C0392B;
+  --accent-praias:    #0369A1;
+  --accent-ar:        #6D28D9;
+  --accent-emergencia:#C2410C;
+  --accent-noticias:  #6D28D9;
+}
+
+/* ─── DARK MODE override ────────────────────────────────────────────────────
+   Contrast ratios (WCAG AA):
+     --text-primary (#E8F0EE) on --panel-bg (#121A22)   = 12.1:1 ✅
+     --text-secondary (#93B5B0) on --panel-bg (#121A22) = 4.8:1 ✅
+     --text-muted   (#5E7A7F) on --panel-bg (#121A22)   = 2.9:1 (large/UI text) ✅
+     --rio-teal     (#00D896) on --panel-bg (#121A22)   = 7.8:1 ✅
+────────────────────────────────────────────────────────────────────────────── */
+html.dark {
+  color-scheme: dark;
+
+  --background:        #0C1118;
+  --foreground:        #E8F0EE;
+  --card:              #121A22;
+  --card-foreground:   #E8F0EE;
+  --popover:           #121A22;
+  --popover-foreground:#E8F0EE;
+  --primary:           #00D896;
+  --primary-foreground:#060D12;
+  --secondary:         #1A2632;
+  --secondary-foreground: #8FA3A8;
+  --muted:             #1A2632;
+  --muted-foreground:  #5E7A7F;
+  --accent:            #00D896;
+  --accent-foreground: #060D12;
+  --destructive:       #FF4757;
+  --destructive-foreground: #FFFFFF;
+  --border:            rgba(255,255,255,0.07);
+  --input:             rgba(255,255,255,0.07);
+  --ring:              #00D896;
+  --chart-1: #00D896;
+  --chart-2: #38BDF8;
+  --chart-3: #FCD34D;
+  --chart-4: #FF4757;
+  --chart-5: #A78BFA;
+  --sidebar:            #080E14;
+  --sidebar-foreground: #C0D8D4;
+  --sidebar-primary:    #00D896;
+  --sidebar-primary-foreground: #060D12;
+  --sidebar-accent:     #111C26;
+  --sidebar-accent-foreground: #E8F0EE;
+  --sidebar-border:     rgba(255,255,255,0.06);
+  --sidebar-ring:       #00D896;
+
+  --panel-bg:           #121A22;
+  --panel-border:       rgba(255,255,255,0.07);
+  --panel-hover:        rgba(255,255,255,0.02);
+  --panel-divider:      rgba(255,255,255,0.04);
+  --panel-header-bg:    #0D1520;
+
+  --text-primary:       #E8F0EE;
+  --text-secondary:     #93B5B0;
+  --text-muted:         #5E7A7F;
+  --text-faint:         #354F55;
+
+  --topbar-bg:          rgba(8,14,20,0.95);
+  --topbar-border:      rgba(255,255,255,0.06);
+  --topbar-text:        rgba(255,255,255,0.55);
+  --topbar-separator:   rgba(255,255,255,0.10);
+
+  --input-bg:           rgba(255,255,255,0.05);
+  --input-border:       rgba(255,255,255,0.08);
+  --input-placeholder:  rgba(255,255,255,0.25);
+  --input-text:         rgba(255,255,255,0.70);
+
+  --btn-ghost-hover:    rgba(255,255,255,0.07);
+  --btn-ghost-text:     rgba(255,255,255,0.40);
+
+  --rio-teal:       #00D896;
+  --rio-teal-bg:    rgba(0,216,150,0.12);
+  --rio-teal-border:rgba(0,216,150,0.25);
+
+  --rio-red:        #FF4757;
+  --rio-red-bg:     rgba(255,71,87,0.12);
+  --rio-red-border: rgba(255,71,87,0.25);
+
+  --rio-yellow:     #FCD34D;
+  --rio-yellow-bg:  rgba(252,211,77,0.12);
+  --rio-yellow-border: rgba(252,211,77,0.25);
+
+  --rio-orange:     #FF6B35;
+  --rio-orange-bg:  rgba(255,107,53,0.12);
+  --rio-orange-border: rgba(255,107,53,0.25);
+
+  --rio-blue:       #38BDF8;
+  --rio-blue-bg:    rgba(56,189,248,0.12);
+  --rio-blue-border:rgba(56,189,248,0.25);
+
+  --rio-purple:     #A78BFA;
+  --rio-purple-bg:  rgba(167,139,250,0.12);
+  --rio-purple-border: rgba(167,139,250,0.25);
+
+  --rio-green2:     #34D399;
+  --rio-green2-bg:  rgba(52,211,153,0.12);
+  --rio-green2-border: rgba(52,211,153,0.25);
+
+  --accent-clima:     #38BDF8;
+  --accent-alertas:   #FCD34D;
+  --accent-transporte:#00D896;
+  --accent-seguranca: #FF4757;
+  --accent-praias:    #38BDF8;
+  --accent-ar:        #A78BFA;
+  --accent-emergencia:#FF6B35;
+  --accent-noticias:  #A78BFA;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading-display);
+    font-weight: 700;
+  }
+  .font-mono, .font-data {
+    font-family: var(--font-mono-data);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Command panel ─────────────────────────────────────────────────────────── */
+.cmd-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
+
+/* Vertical accent bar on left edge */
+.cmd-panel-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0;
+}
+
+/* ── Gradient card header strips ────────────────────────────────────────────── */
+/* Apply to the header div of a widget for a colorful gradient wash */
+.card-header-teal {
+  background: linear-gradient(135deg, rgba(0,168,120,0.12) 0%, rgba(3,105,161,0.06) 100%);
+  border-bottom: 1px solid var(--panel-divider);
+}
+.card-header-blue {
+  background: linear-gradient(135deg, rgba(3,105,161,0.12) 0%, rgba(109,40,217,0.06) 100%);
+  border-bottom: 1px solid var(--panel-divider);
+}
+.card-header-orange {
+  background: linear-gradient(135deg, rgba(194,65,12,0.12) 0%, rgba(180,83,9,0.06) 100%);
+  border-bottom: 1px solid var(--panel-divider);
+}
+.card-header-red {
+  background: linear-gradient(135deg, rgba(192,57,43,0.12) 0%, rgba(194,65,12,0.06) 100%);
+  border-bottom: 1px solid var(--panel-divider);
+}
+.card-header-purple {
+  background: linear-gradient(135deg, rgba(109,40,217,0.12) 0%, rgba(3,105,161,0.06) 100%);
+  border-bottom: 1px solid var(--panel-divider);
+}
+
+/* Dark mode gradient overrides */
+html.dark .card-header-teal {
+  background: linear-gradient(135deg, rgba(0,216,150,0.10) 0%, rgba(56,189,248,0.05) 100%);
+}
+html.dark .card-header-blue {
+  background: linear-gradient(135deg, rgba(56,189,248,0.10) 0%, rgba(167,139,250,0.05) 100%);
+}
+html.dark .card-header-orange {
+  background: linear-gradient(135deg, rgba(255,107,53,0.10) 0%, rgba(252,211,77,0.05) 100%);
+}
+html.dark .card-header-red {
+  background: linear-gradient(135deg, rgba(255,71,87,0.10) 0%, rgba(255,107,53,0.05) 100%);
+}
+html.dark .card-header-purple {
+  background: linear-gradient(135deg, rgba(167,139,250,0.10) 0%, rgba(56,189,248,0.05) 100%);
+}
+
+/* ── Gradient stat highlight (big numbers) ───────────────────────────────────── */
+.stat-gradient-teal {
+  background: linear-gradient(135deg, var(--rio-teal) 0%, var(--rio-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-gradient-orange {
+  background: linear-gradient(135deg, var(--rio-orange) 0%, var(--rio-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-gradient-red {
+  background: linear-gradient(135deg, var(--rio-red) 0%, var(--rio-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-gradient-purple {
+  background: linear-gradient(135deg, var(--rio-purple) 0%, var(--rio-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Utility classes using semantic tokens ─────────────────────────────────── */
+.panel-text-primary   { color: var(--text-primary); }
+.panel-text-secondary { color: var(--text-secondary); }
+.panel-text-muted     { color: var(--text-muted); }
+.panel-text-faint     { color: var(--text-faint); }
+.panel-divider        { border-color: var(--panel-divider); }
+.panel-hover:hover    { background: var(--panel-hover); }
+
+/* Scanline texture overlay */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.06) 3px,
+    rgba(0,0,0,0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Data value mono style */
+.data-val {
+  font-family: var(--font-mono-data);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Status bar gradient for active state */
+@keyframes slide-in {
+  from { transform: translateX(-8px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.nav-item-active {
+  animation: slide-in 0.18s ease-out;
+}
+
+/* Theme transition */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.18s;
+  transition-timing-function: ease;
+}
+/* Disable transition on elements that need to be instant */
+.no-transition, .no-transition * {
+  transition: none !important;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

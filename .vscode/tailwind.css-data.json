@@ -1,0 +1,37 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@tailwind",
+      "description": "Use the `@tailwind` directive to insert Tailwind's `base`, `components`, `utilities` and `screens` styles into your CSS."
+    },
+    {
+      "name": "@apply",
+      "description": "Use the `@apply` directive to inline any existing utility classes into your own custom CSS."
+    },
+    {
+      "name": "@layer",
+      "description": "Use the `@layer` directive to tell Tailwind which bucket a set of custom styles belong to."
+    },
+    {
+      "name": "@theme",
+      "description": "Tailwind v4: Define design tokens using `@theme`."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Tailwind v4: Define custom variants using `@custom-variant`."
+    },
+    {
+      "name": "@utility",
+      "description": "Tailwind v4: Define custom utilities using `@utility`."
+    },
+    {
+      "name": "@variant",
+      "description": "Tailwind v4: Apply a variant inline using `@variant`."
+    },
+    {
+      "name": "@import",
+      "description": "Standard CSS import — also used by Tailwind v4 to import base styles."
+    }
+  ]
+}

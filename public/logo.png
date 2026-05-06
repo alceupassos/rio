@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A3D3D"/>
+      <stop offset="100%" stop-color="#00A878"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="160" fill="white"/>
+  <!-- Cristo ícone -->
+  <rect x="55" y="20" width="10" height="40" fill="url(#logoGrad)" rx="2"/>
+  <line x1="60" y1="35" x2="38" y2="48" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="60" y1="35" x2="82" y2="48" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Pulso digital -->
+  <polyline points="95,55 110,55 118,30 126,80 134,40 142,65 155,65" fill="none" stroke="#00A878" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Texto -->
+  <text x="170" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#0A3D3D">Rio</text>
+  <text x="170" y="85" font-family="Arial, sans-serif" font-weight="400" font-size="22" fill="#00A878">ao Vivo</text>
+  <text x="55" y="130" font-family="Arial, sans-serif" font-size="11" fill="#64748b" letter-spacing="4">PORTAL DA CIDADE</text>
+</svg>

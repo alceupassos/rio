@@ -1,0 +1,988 @@
+
+monitoramento de informacoes sociais como índice de violência, aonde tem operação barómetro, indica de movimentos em bares, transito na cidade do Rio de Janeiro, e quais outros serviços desses tem e sao utilizados?
+Concluiu 3 etapas
+Sim — no Rio de Janeiro já existem vários serviços de monitoramento e inteligência urbana usados por governo, imprensa, comércio e pesquisadores. Os mais consolidados para segurança e mobilidade são os dados abertos do ISP e o monitoramento de trânsito da Prefeitura, e também há indicadores e painéis municipais como o ISPCidades.
+
+Segurança e violência
+O principal repositório oficial é o ISPDados, do Instituto de Segurança Pública, com bases de registros criminais e atividade policial do estado, além de painéis interativos e séries históricas. O ISP também lançou o ISP Cidades, com indicadores para os 92 municípios, organizado em eixos como Espaço Público e Grupos Vulneráveis, incluindo itens como trânsito, convivência urbana, patrimônio e crimes contra a vida. Há ainda a Rede de Observatórios de Segurança, que monitora eventos e debates sobre violência no estado.
+
+Trânsito urbano
+A Prefeitura do Rio informa que o trânsito é monitorado em tempo real pelo CTA com câmeras da CET-Rio; o portal cita 76 câmeras em 17 bairros, boletim de trânsito, rotas e telefone para problemas de semáforo. Esse tipo de serviço é usado por quem precisa de situação viária em tempo real, planejamento de deslocamento e gestão operacional da cidade. Também há mapas e visualizações de velocidade do trânsito em tempo quase real em parceiros de mídia, como o Radar G1/Waze.
+
+Bares e movimento
+Para bares e restaurantes, o ecossistema costuma combinar dados de associações do setor, notícias econômicas e sinais de consumo local. No Rio, o SindRio/Abrasel-RJ aparece como fonte frequente de indicadores de faturamento, emprego e crescimento de movimento em bares e restaurantes, usados para medir demanda e atividade econômica. Esses dados são normalmente utilizados por empresários, shoppings, redes de alimentação, consultorias e mídia para entender fluxo por bairro, sazonalidade e impacto de feriados.
+
+Outros serviços usados
+Além de violência, bares e trânsito, os serviços mais comuns nesse mercado de “inteligência social” incluem:
+
+Mobilidade e transporte público, com dados abertos de órgãos estaduais de transporte e regulação.
+
+Eventos e ocupação urbana, para medir fluxo em áreas turísticas, boêmias e de eventos.
+
+Segurança territorial por município, útil para prefeituras, PMs, comércio e imobiliário.
+
+Monitoramento jornalístico e de percepção pública, usado para acompanhar operações policiais e sensação de segurança.
+
+Para que isso é usado
+Esses serviços são usados principalmente para:
+
+Planejamento urbano e policiamento.
+
+Decisão comercial de expansão ou horário de funcionamento.
+
+Análise de risco por bairro.
+
+Planejamento de eventos e logística.
+
+Mídia, pesquisa e consultoria em dados urbanos.
+
+Posso organizar isso em uma lista prática de ferramentas, fontes e APIs para você usar em um projeto ou produto.
+
+Acompanhamentos
+
+
+Como acessar os dados em tempo real do ISPDados
+
+
+Onde consultar o monitoramento do CTA de trânsito no Rio
+
+
+Quais indicadores de movimento usa a Abrasel-RJ para bares
+
+
+Detalhes sobre a Rede de Observatórios de Segurança no RJ
+
+
+Outras operações policiais recentes além da Barricada Zero
+Como acessar os dados em tempo real do ISPDados
+Concluiu 2 etapas
+Os dados do ISPDados são liberados em formato de conjuntos abertos estáticos (planilhas, CSV, painéis) e não como um fluxo contínuo tipo “WebSocket” em tempo real no sentido de segundo a segundo. No entanto, o ISP atualiza e publica as bases de forma recorrente, o que permite acesso “quase em tempo real” por meio de downloads e APIs abertas.
+
+Onde acessar os dados
+Portal ISPDados:
+
+Acesse https://www.ispdados.rj.gov.br.
+
+Use o menu “Visualização de Dados” para explorar painéis interativos de estatísticas de segurança pública (por bairro, região, tipo de crime etc.).
+
+Busca por conjuntos de dados:
+
+Em https://www.ispdados.rj.gov.br/busca.html você pode procurar “conjuntos de dados” (por exemplo, homicídios, roubos, RO, etc.).
+
+Cada conjunto permite baixar arquivos em CSV, XLS, etc., e acompanhar a data de atualização das séries.
+
+Painel Monitoramento por área:
+
+Em https://www.ispvisualizacao.rj.gov.br/Monitoramento.html há dashboards de monitoramento por área (bairros, UPPs, etc.), com séries históricas frequentemente atualizadas.
+
+Esses painéis são úteis para acompanhar tendências de violência em regiões específicas do Rio.
+
+Como automatizar o “quase em tempo real”
+Downloads periódicos: escreva scripts (Python, Bash) que baixem os CSVs listados na página do conjunto de dados e versionem localmente; isso simula um fluxo contínuo se você roda o script diariamente ou a cada alguns dias.
+
+Bases tratadas existentes: você também pode usar plataformas como Base dos Dados, que já importam as estatísticas do ISP em formato SQL/CSV e automatizam a ingestão (ex.: conjunto “Estatísticas de Segurança Pública do Estado do Rio de Janeiro”).
+
+Limitações de “tempo real”
+O ISP não disponibiliza um API oficial em streaming com dados de ocorrência ao vivo; o que existe é atualização periódica (por exemplo, mensal ou semanal) das bases.
+
+Para uso jurídico, acadêmico ou comercial você deve observar a Portaria ISP n° 127/2022, que regula o fornecimento de microdados e uso de informação de segurança pública.
+
+Se você quiser, posso montar um exemplo de script em Python que baixa automaticamente os principais conjuntos de dados do ISPDados e salva em um banco local (PostgreSQL ou SQLite) para você ter um “pipeline” de monitoramento quase em tempo real.
+
+sim
+Concluiu 2 etapas
+Ótimo, vamos montar um pipeline simples em Python para baixar dados do ISPDados e armazenar em um banco local (SQLite), que você pode rodar de forma recorrente (por exemplo, diariamente) para ter um “quase em tempo real” automático.
+
+1. Escolher um conjunto de dados
+
+Um ótimo ponto de partida é o conjunto de estatísticas de segurança pública do ISP, que tem séries históricas em CSV. Exemplo de URL direta para CSV (crimes contra a vida, por exemplo):
+
+Dados de Crimes contra a Vida: https://www.ispdados.rj.gov.br/CrimesVida.html → o CSV aparece em “Letalidade violenta: série histórica anual no estado desde 1991 (taxas por 100 mil habitantes). CSV”.
+
+2. Exemplo de script Python (SQLite + download automático)
+
+python
+import os
+import requests
+import pandas as pd
+from sqlalchemy import create_engine
+from datetime import datetime
+
+# Configurações
+CSV_URL = "https://www.ispdados.rj.gov.br/CrimesVida.html"  # ajuste para o link direto do CSV
+# Obs: se o portal não expõe o CSV direto, baixe manualmente e use o caminho local
+CSV_FILE = "crimes_vida.csv"
+DB_PATH = "ispdados.db"
+
+# Etapa 1 - Baixar (ou atualizar) o CSV
+def download_csv():
+    response = requests.get(CSV_URL)
+    if response.status_code == 200:
+        with open(CSV_FILE, "wb") as f:
+            f.write(response.content)
+        print("✅ CSV baixado/ atualizado.")
+    else:
+        print(f"❌ Falha ao baixar CSV: {response.status_code}")
+
+# Etapa 2 - Carregar CSV e salvar no SQLite
+def load_csv_to_db():
+    engine = create_engine(f"sqlite:///{DB_PATH}")
+    df = pd.read_csv(CSV_FILE, encoding="latin1", sep=";")  # ajuste separador e encoding conforme o arquivo
+
+    # adiciona timestamp de ingestão
+    df["ingestion_at"] = datetime.now()
+
+    # salva em tabela
+    df.to_sql("crimes_vida", engine, if_exists="replace", index=False)
+    print(f"✅ Tabela crimes_vida atualizada no banco {DB_PATH}")
+
+if __name__ == "__main__":
+    download_csv()
+    load_csv_to_db()
+3. Onde rodar e automatizar
+
+Local ou servidor próprio: execute o script via cron no Linux/macOS, por exemplo:
+
+bash
+# Rode diariamente às 2h
+0 2 * * * /usr/bin/python3 /caminho/do/seu_script.py
+Cloud: você pode rodar isso em:
+
+AWS Lambda (com EventBridge),
+
+Google Cloud Functions (Cloud Scheduler),
+
+ou um simples VPS/Render/Heroku com scheduler.
+
+4. Dados que você pode monitorar
+
+Alguns conjunto de ISPDados que combinam bem com esse pipeline:
+
+Crimes contra a vida (homicídios, letalidade violenta, etc.).
+
+Estatísticas de segurança pública (roubos, furtos, etc.) em https://dadosabertos.rj.gov.br/dataset/isp-estatisticas-de-seguranca-publica.
+
+Você pode estender o script para baixar vários CSVs e carregar em tabelas separadas (ex.: homicidios, roubos, feminicidio).
+
+Se quiser, na próxima mensagem eu monto:
+
+um script completo para vários conjuntos de dados (homicídios, roubos, feminicídio, etc.),
+
+já com tratamento de datas e agregações por mês/bairro,
+
+e um modelo de API simples em FastAPI/Flask para consumir esses dados como JSON.
+
+quais outros serviços de monitoramento ao vivo tem no Rio de Janeiro cidade para população?
+Concluiu 2 etapas
+Além do ISPDados, o Rio de Janeiro tem hoje vários serviços de monitoramento em tempo real voltados para a população, sobretudo em segurança, trânsito e mobilidade. A maioria é acessada por portais, apps públicos ou integrações com Waze/Google Maps.
+
+1. CCTV e inteligência urbana (CIVITAS)
+
+CIVITAS (Central de Inteligência, Vigilância e Tecnologia em Apoio à Segurança Pública) é a central da prefeitura que monitora milhares de câmeras com IA, radares, drones e portais de controle urbano.
+
+Não é um “app aberto” para qualquer cidadão ver todas as câmeras, mas a infraestrutura alimenta sistemas de segurança, alertas e operações que impactam diretamente a população (por exemplo, resposta mais rápida a aglomerações, perseguições, roubos etc.).
+
+Página de referência:
+
+https://civitas.rio e https://prefeitura.rio/civitas/
+
+2. Trânsito e mobilidade
+
+CTA / CET‑Rio – Trânsito: portal da Prefeitura mostra situação de trânsito em tempo real, com câmeras, rotas e previsão de percurso em alguns bairros.
+
+Radar G1 – Mapa de Velocidade: em parceira com Waze, exibe velocidade média e condições de trânsito em tempo quase real em grande parte da cidade.
+
+Dados abertos de transporte público: Agetransp e Secretaria de Transporte disponibilizam dados de linhas e frota para quem quer construir dashboards próprios.
+
+3. Continuities e fronteiras digitais
+
+Fronteiras Digitais: 56 portais de controle urbano (portais de vídeo, reconhecimento de placa etc.) monitoram vias principais e acessos principais à cidade, detectando placas clonadas, veículos suspeitos e comportamento atípico.
+
+Esses portais são usados para cerco eletrônico, apoio a operações e investigações, reduzindo a liberdade de trânsito de veículos e pessoas envolvidas em crimes.
+
+4. Serviços de monitoramento para cidadão (mais próximos do “ao vivo”)
+
+1746 (Prefeitura): central de atendimento com registro de ocorrências (problemas de luz, lixo, trânsito, insegurança, etc.) e painel de solicitações que reflete, em tempo real, a demanda por bairro.
+
+Disque Denúncia (2253‑1177): integra com sistemas como CIVITAS; algumas denúncias se tornam alvos de monitoramento em tempo real via câmeras e radares.
+
+Apps de segurança privada integrados: iniciativas como o Programa Sentinela usam câmeras residenciais e comerciais para alimentar um sistema de monitoramento 24h, acessado por empresas e residências com assinatura.
+
+5. Outros painéis públicos e API‑like
+
+ISP Cidades / ISP Visualização: painéis de monitoramento por área (bairros, UPPs, etc.) que são atualizados com frequência e funcionam como “dashboards ao vivo” para estudiosos, jornalistas e gestores.
+
+Base dos Dados: importa muitas bases do ISP e disponibiliza tabelas em SQL/CSV, permitindo consultas quase em tempo real se você rotacionar seus jobs.
+
+Se você quiser, na próxima resposta posso:
+
+listar APIs/conexões concretas (URLs de dados, portais, endpoints reais) que você pode consumir em um projeto;
+
+e sugerir um dashboard mínimo (por exemplo, com FastAPI + Leaflet/Mapbox) para exibir violência, trânsito e fronteiras digitais de forma integrada.
+
+faça isso ao inves de ser dashboard minimo faça dashboard maximo
+
+
+Vou desenhar um dashboard “máximo” de monitoramento da cidade do Rio de Janeiro, pensado em um projeto de software (tipo SaaS ou micro‑serviço) que você desenvolveria, já com fontes reais, APIs, arquitetura de dados e visualizações avançadas.
+
+1. Visão geral do dashboard máximo
+Objetivo:
+
+Monitorar em tempo quase real violência, trânsito, eventos, câmeras de segurança, fronteiras digitais e indicadores socioeconômicos em um só mapa/panel.
+
+Público-alvo: gestores públicos, empresas de segurança privada, varejistas, operadores de logística, imobiliárias e consultorias.
+
+Stack proposta (ex: para você codar em Python/Golang + frontend):
+
+Backend: Python (FastAPI) ou Go + PostgreSQL + PostGIS.
+
+Frontend: React/Next.js + Leaflet/Mapbox + Chart.js/Plotly.
+
+Automação: Celery/ cron ou Airflow para rodar jobs periódicos de ingestão.
+
+2. Fontes de dados “ao vivo” e recorrentes
+2.1 Segurança pública e violência
+
+ISPDados:
+
+Portal: https://www.ispdados.rj.gov.br
+
+Conjuntos: “Crimes contra a vida”, “Estatísticas de segurança pública”, painéis por área (bairros).
+
+O que usar: CSV/planilhas recorrentes + painel de monitoramento por área (https://www.ispvisualizacao.rj.gov.br/Monitoramento.html).
+
+Base dos Dados:
+
+Conjunto “Estatísticas de Segurança Pública do Estado do Rio de Janeiro” (https://basedosdados.org).
+
+Vantagem: já vem em formato SQL/CSV, com atualização periódica.
+
+Disque‑Denúncia / CIVITAS: não há API pública aberta, mas há integração operacional com sistemas de monitoramento por câmeras; valeria criar um módulo de alerta baseado em notícias/feeds de notícias (RSS, G1, etc.) para marcar locais suspeitos no mapa.
+
+2.2 Trânsito e mobilidade
+
+CTA / CET‑Rio – Trânsito:
+
+Portal: http://www0.rio.rj.gov.br/pcrj/destaques/transito_esp.htm
+
+Câmeras, boletim de trânsito, rotas e informações de semáforos.
+
+Radar G1 – Waze:
+
+Mapa de velocidade e condições de trânsito (https://g1.globo.com/rio-de-janeiro/transito/radar-mapa-da-velocidade.html).
+
+Você pode usar Waze/Google Maps API (pagas) para integrar velocidade média e alertas em tempo real.
+
+Dados abertos de transporte:
+
+Agetransp: https://www.agetransp.rj.gov.br/transparencia/dados-abertos
+
+Secretaria de Transporte: http://www.rj.gov.br/transporte/dados_abertos
+
+2.3 Câmeras, IA e CIVITAS
+
+CIVITAS:
+
+Portal: https://civitas.rio
+
+Descrição: central de inteligência com milhares de câmeras, radares, drones, fronteiras digitais e sensores.
+
+Limitação: não há API pública aberta para câmeras, mas a infraestrutura gera relatórios, alertas e operações; você pode integrar notícias, alertas da prefeitura e comunicados para marcar eventos em tempo quase real no mapa.
+
+Fronteiras Digitais:
+
+56 portais de controle urbano com câmeras, reconhecimento de placa e IA.
+
+Funcionam como “cerco eletrônico”; você pode criar um layer de áreas de fronteira digital no mapa (pontos/linhas de contorno) e indicar quando há alerta operacional.
+
+2.4 Programas e serviços para cidadão
+
+1746 (Prefeitura):
+
+Central de atendimento; pode expor uma API de ocorrências (solicitações, reclamações, pedidos de serviços).
+
+Você pode usar ou simular um consumo de chamados por bairro/CEP para criar um heatmap de demanda urbana.
+
+Programa Sentinela:
+
+Sistema de câmeras residenciais integradas (privado, assinatura).
+
+Como não tem API pública, você só pode exibir camadas de cobertura tentativa (zonas de influência) com base em dados de notícias e mapas de cobertura.
+
+3. Estrutura de dados (modelo de banco)
+Sugestão de tabelas principais (PostgreSQL + PostGIS):
+
+crime (tipo, data/hora, bairro, latitude/longitude, fonte ISPDados/Base dos Dados).
+
+traffic_state (rodovia/via, velocidade média, flow, data/hora, fonte CET‑Rio/Waze).
+
+denuncia (id, tipo, bairro, status, data/hora, fonte 1746 ou simulada).
+
+fronteira_digital (nome, polígono/linha, tipo, status ativo/inativo).
+
+event (festival, evento esportivo, bloqueio de via, etc., com data/hora e geometria).
+
+camera_coverage (polígono de área de cobertura de câmera, tipo: pública (CIVITAS) ou privada (Sentinela)).
+
+Todos com geom (PostGIS) para queries espaciais.
+
+4. Telas e visualizações do dashboard
+4.1 Mapa principal (leve e pesado)
+
+Fundo de mapa:
+
+Mapbox/Leaflet com camadas: bairros, UPPs, fronteiras digitais, CIVITAS, grandes avenidas, rodovias.
+
+Camadas sobrepostas:
+
+Pontos de crime (tipo, cor por gravidade).
+
+Heatmap de crime por bairro.
+
+Heatmap de trânsito (velocidade, congestionamento).
+
+Polígonos de fronteira digital em ativa/alarme.
+
+Icones de câmeras públicas/privadas.
+
+4.2 Painel lateral (filtros inteligentes)
+
+Permitir filtros combinados:
+
+Período: últimos 24h, 7 dias, 30 dias, ano.
+
+Bairro(s).
+
+Tipo de crime, tipo de trânsito (engarrafamento, acidente, bloqueio).
+
+Tipo de evento (evento cultural, bloqueio, operação policial).
+
+4.3 Widgets de indicadores
+
+Indicadores de segurança:
+
+Taxa de homicídios por 100k hab por mês.
+
+Variação em relação a mês passado.
+
+Número de ocorrências por bairro.
+
+Indicadores de mobilidade:
+
+Média de velocidade por via principal.
+
+Número de trechos em congestionamento moderado/severo.
+
+Número de fronteiras digitais ativas.
+
+Indicadores socioeconômicos (opcional):
+
+Movimento em bares e restaurantes (fonte Abrasel/Riotur, dados de tendência).
+
+4.4 Tabela de alertas em tempo quase real
+
+Tabela com: tipo de alerta (crime, trânsito, evento), bairro, data/hora, descrição curta, risco estimado.
+
+Ordenada por tempo e por gravidade.
+
+Possível integração com slack / webhook externo (por exemplo, disparar alerta para um grupo de segurança).
+
+4.5 Dashboard analítico avançado
+
+Gráficos por bairro:
+
+Evolução de crimes por mês.
+
+Evolução de acidentes/engarrafamentos por hora do dia.
+
+Correlações exploratórias:
+
+Violência x horário de funcionamento de bares.
+
+Violência x evento grande (Carnaval, Rock in Rio, etc.).
+
+Mapa de risco:
+
+Índice de risco por bairro (combinando violência, trânsito pesado e fronteiras digitais).
+
+5. Fluxo de automação (“quase em tempo real”)
+Sugestão de pipeline de dados:
+
+Ingestão periódica:
+
+ISPDados: download diário (ou semanal) de CSVs e atualização da tabela crime.
+
+ISPCidades / ISP Visualização: scrapper de dados (se permitido) ou uso de Base dos Dados.
+
+Dados abertos de transporte: jobs diários para atualizar traffic_state.
+
+Eventos e alertas:
+
+Integração com RSS/feeds de notícias (G1, Prefeitura, etc.) para extrair:
+
+Operações policiais.
+
+Eventos grandes.
+
+Trancos em rodovias.
+
+Registrar esses eventos na tabela event com um score de impacto.
+
+Atualização do mapa:
+
+Um serviço “refresh” (por exemplo, a cada 5–15 minutos) roda queries espaciais e atualiza tiles de heatmap/cache.
+
+6. APIs que você pode construir (REST + WebSockets)
+GET /api/crime: lista de crimes filtrados por bairro, data, tipo.
+
+GET /api/traffic: estado de tráfego por via ou bairro.
+
+GET /api/dashboard/summary: resumo de indicadores (totais, variações, pontuação por bairro).
+
+GET /api/alerts: alertas recentes.
+
+WebSocket /ws/realtime: stream de novos eventos/crimes para frontends atualizarem em tempo real (sem refresh de página).
+
+Se você quiser, na próxima resposta:
+
+Posso escrever o esqueleto em FastAPI (Python) com rota de /api/crime + conexão com PostgreSQL.
+
+Depois, um esqueleto em React com Leaflet + Mapbox mostrando heatmap de crimes e trânsito, mais widgets.
+
+Se disser se prefere Python + FastAPI + React ou Golang + Gin/Chi + React, adapto o código exato para o stack que você quer usar.
+
+faça os 2, quero tudo
+
+
+Perfeito. Vamos montar o dashboard máximo em duas stacks:
+
+FastAPI (Python) + PostgreSQL + React (frontend único).
+
+Gin (Go) + PostgreSQL + React (frontend reutilizado).
+
+Como o frontend é compartilhado, primeiro descrevo o contrato da API e depois dou exemplos de código para Python e Golang.
+
+1. Modelo de banco e contrato da API
+1.1 Modelo simplificado (PostgreSQL + PostGIS)
+
+sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE crime (
+    id BIGSERIAL PRIMARY KEY,
+    type VARCHAR(100),
+    date_time TIMESTAMPTZ,
+    neighborhood VARCHAR(100),
+    bairro_id INTEGER,
+    geom GEOMETRY(POINT, 4326),
+    severity INTEGER, -- 1 a 5
+    source VARCHAR(100)
+);
+
+CREATE TABLE traffic_state (
+    id BIGSERIAL PRIMARY KEY,
+    road_name VARCHAR(200),
+    speed_avg_kmh NUMERIC(6, 2),
+    flow_status VARCHAR(50), -- smooth, moderate, heavy
+    date_time TIMESTAMPTZ,
+    geom GEOMETRY(LINESTRING, 4326)
+);
+
+CREATE TABLE alert (
+    id BIGSERIAL PRIMARY KEY,
+    type VARCHAR(50), -- crime, traffic, event
+    neighborhood VARCHAR(100),
+    date_time TIMESTAMPTZ,
+    description TEXT,
+    risk_score INTEGER -- 1 a 10
+);
+
+CREATE TABLE dashboard_summary (
+    id BIGSERIAL PRIMARY KEY,
+    borough VARCHAR(100),
+    crime_count_24h INTEGER,
+    traffic_issues_count_24h INTEGER,
+    risk_index NUMERIC(4, 2),
+    updated_at TIMESTAMPTZ
+);
+1.2 Contrato da API REST (REST + WebSockets)
+
+GET /api/crime?bairro=...&since=...
+
+GET /api/traffic?road=...&since=...
+
+GET /api/alert
+
+GET /api/dashboard/summary
+
+WebSocket /ws/realtime → stream de novos crimes e alerts.
+
+Frontend usa:
+
+Leaflet/Mapbox para mapa.
+
+Chart.js/Plotly para gráficos.
+
+2. FastAPI (Python)
+2.1 Dependências (poetry ou pip)
+
+bash
+pip install fastapi uvicorn sqlalchemy psycopg2-binary "asyncpg>=0.29.0" pydantic
+2.2 main.py (FastAPI + WebSockets)
+
+python
+# main.py
+from fastapi import FastAPI, Query, Depends
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.websockets import WebSocket, WebSocketDisconnect
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import sessionmaker
+from typing import List, Optional
+from datetime import datetime, timedelta
+import json
+
+DATABASE_URL = "postgresql+asyncpg://user:password@localhost:5432/rio_dashboard"
+
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+app = FastAPI(title="Rio - Dashboard Máximo")
+
+origins = ["*"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: List[WebSocket] = []
+
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_connections.append(websocket)
+
+    def disconnect(self, websocket: WebSocket):
+        self.active_connections.remove(websocket)
+
+    async def broadcast(self, message: str):
+        for conn in self.active_connections:
+            await conn.send_text(message)
+
+manager = ConnectionManager()
+
+@app.get("/api/crime")
+def get_crimes(
+    neighborhood: Optional[str] = Query(None),
+    since: Optional[str] = Query(None),
+    db: SessionLocal = Depends()
+):
+    query = text("""
+        SELECT id, type, date_time, neighborhood, geom, source
+        FROM crime
+        WHERE ($1::TEXT IS NULL OR neighborhood = $1)
+          AND ($2::timestamptz IS NULL OR date_time >= $2)
+        ORDER BY date_time DESC
+        LIMIT 1000
+    """)
+    dt = datetime.fromisoformat(since) if since else None
+    result = db.execute(query, (neighborhood, dt))
+    rows = [dict(r) for r in result]
+    return JSONResponse({"data": rows})
+
+@app.get("/api/traffic")
+def get_traffic(
+    road_name: Optional[str] = Query(None),
+    since: Optional[str] = Query(None),
+    db: SessionLocal = Depends()
+):
+    query = text("""
+        SELECT id, road_name, speed_avg_kmh, flow_status, date_time
+        FROM traffic_state
+        WHERE ($1::TEXT IS NULL OR road_name = $1)
+          AND ($2::timestamptz IS NULL OR date_time >= $2)
+        ORDER BY date_time DESC
+        LIMIT 1000
+    """)
+    dt = datetime.fromisoformat(since) if since else None
+    result = db.execute(query, (road_name, dt))
+    rows = [dict(r) for r in result]
+    return JSONResponse({"data": rows})
+
+@app.get("/api/alert")
+def get_alerts(db: SessionLocal = Depends()):
+    query = text("""
+        SELECT id, type, neighborhood, date_time, description, risk_score
+        FROM alert
+        ORDER BY date_time DESC
+        LIMIT 100
+    """)
+    result = db.execute(query)
+    rows = [dict(r) for r in result]
+    return JSONResponse({"data": rows})
+
+@app.get("/api/dashboard/summary")
+def get_summary(db: SessionLocal = Depends()):
+    query = text("""
+        SELECT borough, crime_count_24h, traffic_issues_count_24h, risk_index
+        FROM dashboard_summary
+        ORDER BY risk_index DESC
+    """)
+    result = db.execute(query)
+    rows = [dict(r) for r in result]
+    return JSONResponse({"data": rows})
+
+@app.websocket("/ws/realtime")
+async def websocket_endpoint(websocket: WebSocket):
+    await manager.connect(websocket)
+    try:
+        while True:
+            # Em um cenário real, você usaria um canal/pubsub (Redis, Kafka, etc.)
+            # Aqui está um exemplo fictício de broadcast.
+            fake_event = {
+                "type": "crime",
+                "location": {"lat": -22.9068, "lng": -43.1729},
+                "description": "Assalto em andamento",
+                "severity": 5,
+                "timestamp": datetime.utcnow().isoformat()
+            }
+            await manager.broadcast(json.dumps(fake_event))
+            await asyncio.sleep(10)
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+2.3 Start (uvicorn)
+
+bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+3. Gin (Golang)
+3.1 go.mod
+
+bash
+go mod init rio_dashboard
+go
+// go.mod
+module rio_dashboard
+
+go 1.21
+
+require (
+    github.com/gin-gonic/gin v1.9.1
+    github.com/gorilla/websocket v1.5.0
+    github.com/lib/pq v1.10.9
+)
+3.2 main.go (Gin + WebSockets)
+
+go
+// main.go
+package main
+
+import (
+    "database/sql"
+    "encoding/json"
+    "fmt"
+    "log"
+    "net/http"
+    "time"
+
+    "github.com/gin-gonic/gin"
+    "github.com/gorilla/websocket"
+    _ "github.com/lib/pq"
+)
+
+type Crime struct {
+    ID           int64     `json:"id"`
+    Type         string    `json:"type"`
+    DateTime     time.Time `json:"date_time"`
+    Neighborhood string    `json:"neighborhood"`
+    Source       string    `json:"source"`
+}
+
+type TrafficState struct {
+    ID           int64     `json:"id"`
+    RoadName     string    `json:"road_name"`
+    SpeedAvgKmh  float64   `json:"speed_avg_kmh"`
+    FlowStatus   string    `json:"flow_status"`
+    DateTime     time.Time `json:"date_time"`
+}
+
+type Alert struct {
+    ID           int64     `json:"id"`
+    Type         string    `json:"type"`
+    Neighborhood string    `json:"neighborhood"`
+    DateTime     time.Time `json:"date_time"`
+    Description  string    `json:"description"`
+    RiskScore    int       `json:"risk_score"`
+}
+
+type DashboardSummary struct {
+    Borough                 string  `json:"borough"`
+    CrimeCount24h          int     `json:"crime_count_24h"`
+    TrafficIssuesCount24h  int     `json:"traffic_issues_count_24h"`
+    RiskIndex              float64 `json:"risk_index"`
+}
+
+var db *sql.DB
+
+var upgrader = websocket.Upgrader{
+    CheckOrigin: func(r *http.Request) bool { return true },
+}
+
+func initDB() {
+    var err error
+    db, err = sql.Open("postgres", "user=user password=password host=localhost port=5432 dbname=rio_dashboard sslmode=disable")
+    if err != nil {
+        log.Fatal(err)
+    }
+    // err = db.Ping()
+    // if err != nil {
+    // 	log.Fatal(err)
+    // }
+}
+
+func getCrimes(c *gin.Context) {
+    var sinceStr = c.Query("since")
+    since := time.Time{}
+    if sinceStr != "" {
+        var err error
+        since, err = time.Parse(time.RFC3339, sinceStr)
+        if err != nil {
+            c.JSON(400, gin.H{"error": "invalid since"})
+            return
+        }
+    }
+
+    query := `
+        SELECT id, type, date_time, neighborhood, source
+        FROM crime
+        WHERE ($1::TEXT IS NULL OR neighborhood = $1)
+          AND ($2::timestamptz IS NULL OR date_time >= $2)
+        ORDER BY date_time DESC
+        LIMIT 1000
+    `
+
+    rows, err := db.Query(query, c.Query("neighborhood"), since)
+    if err != nil {
+        c.JSON(500, gin.H{"error": err.Error()})
+        return
+    }
+    defer rows.Close()
+
+    var crimes []Crime
+    for rows.Next() {
+        var cr Crime
+        rows.Scan(&cr.ID, &cr.Type, &cr.DateTime, &cr.Neighborhood, &cr.Source)
+        crimes = append(crimes, cr)
+    }
+    c.JSON(200, gin.H{"data": crimes})
+}
+
+func getTraffic(c *gin.Context) {
+    var sinceStr = c.Query("since")
+    since := time.Time{}
+    if sinceStr != "" {
+        var err error
+        since, err = time.Parse(time.RFC3339, sinceStr)
+        if err != nil {
+            c.JSON(400, gin.H{"error": "invalid since"})
+            return
+        }
+    }
+
+    query := `
+        SELECT id, road_name, speed_avg_kmh, flow_status, date_time
+        FROM traffic_state
+        WHERE ($1::TEXT IS NULL OR road_name = $1)
+          AND ($2::timestamptz IS NULL OR date_time >= $2)
+        ORDER BY date_time DESC
+        LIMIT 1000
+    `
+
+    rows, err := db.Query(query, c.Query("road_name"), since)
+    if err != nil {
+        c.JSON(500, gin.H{"error": err.Error()})
+        return
+    }
+    defer rows.Close()
+
+    var traffic []TrafficState
+    for rows.Next() {
+        var tr TrafficState
+        rows.Scan(&tr.ID, &tr.RoadName, &tr.SpeedAvgKmh, &tr.FlowStatus, &tr.DateTime)
+        traffic = append(traffic, tr)
+    }
+    c.JSON(200, gin.H{"data": traffic})
+}
+
+func getAlerts(c *gin.Context) {
+    rows, err := db.Query(`
+        SELECT id, type, neighborhood, date_time, description, risk_score
+        FROM alert
+        ORDER BY date_time DESC
+        LIMIT 100
+    `)
+    if err != nil {
+        c.JSON(500, gin.H{"error": err.Error()})
+        return
+    }
+    defer rows.Close()
+
+    var alerts []Alert
+    for rows.Next() {
+        var al Alert
+        rows.Scan(&al.ID, &al.Type, &al.Neighborhood, &al.DateTime, &al.Description, &al.RiskScore)
+        alerts = append(alerts, al)
+    }
+    c.JSON(200, gin.H{"data": alerts})
+}
+
+func getSummary(c *gin.Context) {
+    rows, err := db.Query(`
+        SELECT borough, crime_count_24h, traffic_issues_count_24h, risk_index
+        FROM dashboard_summary
+        ORDER BY risk_index DESC
+    `)
+    if err != nil {
+        c.JSON(500, gin.H{"error": err.Error()})
+        return
+    }
+    defer rows.Close()
+
+    var summary []DashboardSummary
+    for rows.Next() {
+        var sm DashboardSummary
+        rows.Scan(&sm.Borough, &sm.CrimeCount24h, &sm.TrafficIssuesCount24h, &sm.RiskIndex)
+        summary = append(summary, sm)
+    }
+    c.JSON(200, gin.H{"data": summary})
+}
+
+func wsHandler(c *gin.Context) {
+    conn, err := upgrader.Upgrade(c.Writer, c.Request, nil)
+    if err != nil {
+        log.Print("Upgrade:", err)
+        return
+    }
+    defer conn.Close()
+
+    for {
+        fakeEvent := map[string]interface{}{
+            "type":        "crime",
+            "location":    map[string]float64{"lat": -22.9068, "lng": -43.1729},
+            "description": "Assalto em andamento",
+            "severity":    5,
+            "timestamp":   time.Now().Format(time.RFC3339),
+        }
+        msg, _ := json.Marshal(fakeEvent)
+        if err := conn.WriteMessage(websocket.TextMessage, msg); err != nil {
+            break
+        }
+        time.Sleep(10 * time.Second)
+    }
+}
+
+func main() {
+    initDB()
+    r := gin.Default()
+
+    r.GET("/api/crime", getCrimes)
+    r.GET("/api/traffic", getTraffic)
+    r.GET("/api/alert", getAlerts)
+    r.GET("/api/dashboard/summary", getSummary)
+    r.GET("/ws/realtime", wsHandler)
+
+    r.Run(":8080")
+}
+Start Go:
+
+bash
+go run main.go
+4. React + Leaflet (Frontend único)
+4.1 package.json (exemplo)
+
+bash
+npm create vite@latest rio-dashboard -- --template react-ts
+cd rio-dashboard
+npm install leaflet react-leaflet axios socket.io-client
+4.2 Estrutura inicial (React + Leaflet)
+
+tsx
+// src/App.tsx
+import React, { useEffect, useState } from "react";
+import "leaflet/dist/leaflet.css";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import axios from "axios";
+import { io, Socket } from "socket.io-client";
+
+const API_URL = "http://localhost:8000"; // FastAPI
+// const API_URL = "http://localhost:8080"; // Gin
+
+interface Crime {
+  id: number;
+  type: string;
+  date_time: string;
+  neighborhood: string;
+  geom: string;
+  source: string;
+}
+
+const App = () => {
+  const [crimes, setCrimes] = useState<Crime[]>([]);
+  const [traffic, setTraffic] = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<any[]>([]);
+  const [riskIndex, setRiskIndex] = useState<any[]>([]);
+
+  const [socket, setSocket] = useState<Socket | null>(null);
+
+  useEffect(() => {
+    const s = io(`${API_URL}/ws/realtime`);
+    s.on("connect", () => console.log("WebSocket connect"));
+    s.on("message", (data) => {
+      console.log("WS data", data);
+      // dispatch to state or Leaflet markers
+    });
+    setSocket(s);
+
+    return () => {
+      if (s) s.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    axios.get(`${API_URL}/api/crime`).then((r) => setCrimes(r.data.data));
+    axios.get(`${API_URL}/api/traffic`).then((r) => setTraffic(r.data.data));
+    axios.get(`${API_URL}/api/alert`).then((r) => setAlerts(r.data.data));
+    axios.get(`${API_URL}/api/dashboard/summary`).then((r) => setRiskIndex(r.data.data));
+  }, []);
+
+  return (
+    <div style={{ display: "flex", height: "100vh" }}>
+      <MapContainer
+        center={[-22.9068, -43.1729]}
+        zoom={11}
+        style={{ width: "70%", height: "100%" }}
+      >
+        <TileLayer
+          attribution="&copy; OpenStreetMap"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {crimes.map((cr) => {
+          // Aqui você precisa extrair coordenadas de `geom` (WKT -> lat/lon)
+          const lat = -22.9068;
+          const lng = -43.1729; // parse real from WKT
+          return (
+            <Marker key={cr.id} position={[lat, lng]}>
+              <Popup>
+                {cr.type} - {cr.neighborhood}
+              </Popup>
+            </Marker>
+          );
+        })}
+      </MapContainer>
+      <div style={{ width: "30%", padding: 12, overflow: "auto" }}>
+        <h2>Alertas recentes</h2>
+        {alerts.map((a) => (
+          <div key={a.id} style={{ margin: 4, padding: 4, border:

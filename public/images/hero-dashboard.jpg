@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1792" height="1024" viewBox="0 0 1792 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="40%" stop-color="#FB923C"/>
+      <stop offset="70%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1792" height="1024" fill="url(#sky)"/>
+  <ellipse cx="896" cy="1200" rx="1100" ry="400" fill="url(#sea)"/>
+  <!-- Pão de Açúcar -->
+  <ellipse cx="1300" cy="600" rx="120" ry="160" fill="#1a5c2a"/>
+  <ellipse cx="1200" cy="680" rx="160" ry="180" fill="#166534"/>
+  <!-- Corcovado -->
+  <polygon points="800,200 750,600 850,600" fill="#14532d"/>
+  <rect x="793" y="160" width="14" height="50" fill="#f1f5f9" opacity="0.9"/>
+  <line x1="800" y1="155" x2="770" y2="175" stroke="#f1f5f9" stroke-width="4" opacity="0.9"/>
+  <line x1="800" y1="155" x2="830" y2="175" stroke="#f1f5f9" stroke-width="4" opacity="0.9"/>
+  <!-- Praia -->
+  <ellipse cx="500" cy="900" rx="600" ry="80" fill="#FEF3C7" opacity="0.7"/>
+  <!-- Água -->
+  <ellipse cx="500" cy="870" rx="620" ry="60" fill="#38BDF8" opacity="0.6"/>
+</svg>

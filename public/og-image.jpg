@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A3D3D"/>
+      <stop offset="100%" stop-color="#052e2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <circle cx="200" cy="200" r="300" fill="#00A878" opacity="0.05"/>
+  <circle cx="1100" cy="500" r="250" fill="#00A878" opacity="0.05"/>
+  <text x="600" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="90" fill="white">Rio ao Vivo</text>
+  <text x="600" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#00A878">Portal em Tempo Real da Cidade do Rio de Janeiro</text>
+  <line x1="400" y1="340" x2="800" y2="340" stroke="#00A878" stroke-width="2" opacity="0.4"/>
+  <text x="600" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#94a3b8">Trânsito · Clima · Segurança · Praias · Transporte · Emergência</text>
+</svg>
