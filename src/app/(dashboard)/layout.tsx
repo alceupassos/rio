@@ -6,7 +6,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
       <Sidebar />
       <TopBar />
-      <main style={{ marginLeft: "200px", paddingTop: "56px", minHeight: "100vh" }}>
+      <main style={{ marginLeft: "216px", paddingTop: "56px", minHeight: "100vh" }}>
         <div className="p-5">
           {children}
         </div>
